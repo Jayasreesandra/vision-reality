@@ -1,23 +1,22 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import { BrowserRouter as Router } from 'react-router-dom';
+import CustomCursor from './components/CustomerCursor/CustomerCursor'
+import ProjectCustomCursor from './components/ProjectHoverCursor/ProjectHoverCursor';
+import Home from './components/Home/Home';
 
 function App() {
+  const [hoveringProject, setHoveringProject] = useState(false);
+  console.log("Hovering Project:", hoveringProject);
+  const handleHoverChange = (isHovering) => {
+    setHoveringProject(isHovering);
+  };
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Router>
+        <CustomCursor hoveringProject={hoveringProject} />
+        <ProjectCustomCursor hoveringProject={hoveringProject} />
+        <Home onHoverChange={handleHoverChange} />
+      </Router>
     </div>
   );
 }
